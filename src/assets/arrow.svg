@@ -1,0 +1,23 @@
+<svg
+  height="0.267361in"
+  viewBox="0 -7.333333 12.6 14.666666"
+  xmlns="http://www.w3.org/2000/svg">
+  <rect
+    fill="white"
+    x="0"
+    y="-4"
+    width="2"
+    height="8" 
+  />
+  <rect
+    fill="white"
+    x="3"
+    y="-4"
+    width="3"
+    height="8" 
+  />
+  <polygon
+    fill="white"
+    points="5,-7.333333 12.6,0 5,7.333333"
+  />
+</svg>

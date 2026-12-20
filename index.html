@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sidcon-custom-cards-vite</title>
+  </head>
+  <body>
+    <div id="cardScale" style="margin-bottom: 1rem;">
+      <label id="cardScaleSlider" for="cardScale">Card Scale:</label>
+      <input id="cardScaleNumbej" type="range" min="50" max="250">
+      <input type="number" step="0.01">
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+      <div id="cardSvgContainer" style="width: 3.5in; height: 2.5in;">
+        <svg
+          id="cardSvg"
+          width="100%"
+          viewBox="0 0 336 240"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+
+          <style>
+           @font-face {
+             font-family: evogria;
+             src: url("./public/Evogria.otf") format("opentype");
+           }
+
+           * {
+             font-family: evogria;
+           }
+
+           .cube {
+             paint-order: stroke;
+             stroke: white;
+             stroke-width: 1.5px;
+             font-size: 17.2737px;
+             font-weight: bold;
+             fill: #0d1721;
+             text-anchor: middle;
+             dominant-baseline: middle;
+           }
+          </style>
+          <!-- <rect width="3.5in" height="2.5in" fill="#0d1721" rx="5mm" /> -->
+          <rect width="3.5in" height="2.5in" fill="#888888" rx="5mm" />
+          <!-- <image x="168" y="120" href="arrow.svg" transform="translate(0, -12.8333)" /> -->
+        </svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
