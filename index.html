@@ -7,10 +7,15 @@
     <title>sidcon-custom-cards-vite</title>
   </head>
   <body>
-    <div id="cardScale" style="margin-bottom: 1rem;">
-      <label id="cardScaleSlider" for="cardScale">Card Scale:</label>
-      <input id="cardScaleNumbej" type="range" min="50" max="250">
-      <input type="number" step="0.01">
+    <div style="margin-bottom: 1rem; display: flex;">
+      <div id="cardScale">
+        <label id="cardScaleSlider" for="cardScale">Card Scale:</label>
+        <input id="cardScaleNumber" type="range" min="50" max="250">
+        <input type="number" step="0.01" />
+      </div>
+      <input type="text" id="cardTitle" placeholder="Card Title" />
+      <input type="text" id="faction" placeholder="Faction" />
+      <input type="text" id="cardFrameColor" placeholder="Frame Color" />
     </div>
     <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
       <div id="cardSvgContainer" style="width: 3.5in; height: 2.5in;">
@@ -20,6 +25,33 @@
           viewBox="0 0 336 240"
           xmlns="http://www.w3.org/2000/svg"
         >
+          <defs>
+            <pattern
+              patternUnits="userSpaceOnUse"
+              width="100"
+              height="87"
+              fill="black"
+              preserveAspectRatio="xMidYMid"
+              patternTransform="translate(1,1) scale(0.25)"
+              id="hexagonPattern">
+              <path
+                style="stroke:none"
+                d="M 23.246093,0 0,13.382812 V 44.689453 L 0.0839844,44.640625 24.033203,58.505859 24.001953,86.332031 22.841796,87 h 4.478516 L 26.068359,86.275391 26.099609,58.449219 50.083984,44.640625 74.033203,58.505859 74.001953,86.332031 72.841796,87 h 4.478516 L 76.068359,86.275391 76.099609,58.449219 100,44.689453 V 13.365234 L 76.919921,0 H 73.246093 L 50.015625,13.373047 26.919921,0 Z M 25.083984,1.25 49.033203,15.115234 49.001953,42.941406 25.017578,56.75 1.0019531,42.845703 l 0.033203,-27.75 z m 50,0 24.017576,13.904297 -0.0352,27.75 L 75.017578,56.75 51.068359,42.884766 51.099609,15.058594 Z" />
+            </pattern>
+            <pattern
+              patternUnits="userSpaceOnUse"
+              id="titleHexagonPattern"
+              width="100"
+              height="87"
+              preserveAspectRatio="xMidYMid"
+              patternTransform="scale(0.4)"
+              fill="#004090"
+            >
+              <path
+                style="stroke:none"
+                d="M 23.246093,0 0,13.382812 V 44.689453 L 0.0839844,44.640625 24.033203,58.505859 24.001953,86.332031 22.841796,87 h 4.478516 L 26.068359,86.275391 26.099609,58.449219 50.083984,44.640625 74.033203,58.505859 74.001953,86.332031 72.841796,87 h 4.478516 L 76.068359,86.275391 76.099609,58.449219 100,44.689453 V 13.365234 L 76.919921,0 H 73.246093 L 50.015625,13.373047 26.919921,0 Z M 25.083984,1.25 49.033203,15.115234 49.001953,42.941406 25.017578,56.75 1.0019531,42.845703 l 0.033203,-27.75 z m 50,0 24.017576,13.904297 -0.0352,27.75 L 75.017578,56.75 51.068359,42.884766 51.099609,15.058594 Z" />
+            </pattern>
+          </defs>
 
           <style>
            @font-face {
@@ -27,8 +59,13 @@
              src: url("./public/Evogria.otf") format("opentype");
            }
 
-           * {
+           text {
              font-family: evogria;
+             text-anchor: middle;
+             dominant-baseline: middle;
+             transform-box: fill-box;
+             fill: white;
+             font-size: 0.9rem;
            }
 
            .cube {
@@ -42,9 +79,13 @@
              dominant-baseline: middle;
            }
           </style>
-          <!-- <rect width="3.5in" height="2.5in" fill="#0d1721" rx="5mm" /> -->
-          <rect width="3.5in" height="2.5in" fill="#888888" rx="5mm" />
-          <!-- <image x="168" y="120" href="arrow.svg" transform="translate(0, -12.8333)" /> -->
+          <image href="/public/cardbg.webp" width="3.5in" height="2.5in" preserveAspectRatio="xMidYMid slice" filter="brightness(0.8)" />
+          <rect id="background" width="3.5in" height="2.5in" fill="#00c0f0" opacity="0.12" />
+          <g id="cardFrame"></g>
+          <!-- <rect width="3.5in" height="2.5in" fill="#888888" rx="5mm" /> -->
+          <!-- <image xlink:href="/public/card_border.svg" width="100%" height="100%" opacity="0.5" /> -->
+          <text id="cardTitle" x="168" y="20" text-anchor="middle" fill="white"></text>
+          <text id="converterValues" x="168" y="38" text-anchor="middle" fill="white"></text>
         </svg>
       </div>
     </div>

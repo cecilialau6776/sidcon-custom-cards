@@ -1,6 +1,25 @@
 import arrowUri from "./assets/arrow.svg";
 
-const NS_URI = "http://www.w3.org/2000/svg";
+export const NS_URI = "http://www.w3.org/2000/svg";
+
+interface Renderable {
+  getSvg(): SVGSVGElement;
+}
+
+enum BorderStyle {
+  Normal = "normal",
+  Donation = "donation",
+  Stealing = "stealing",
+}
+
+const BORDER_INFO = {
+  normal: {
+    extraBorderScale: 0.24,
+  },
+  donation: {
+    extraBorderScale: 0.26,
+  },
+}
 
 enum ResourceType {
   Green,
@@ -24,18 +43,24 @@ enum ResourceType {
   EngineerToken,
 }
 
+function resourceIsCircle(resourceType: ResourceType) {
+  return (resourceType === ResourceType.VictoryPoint ||
+    resourceType === ResourceType.SmallFactory ||
+    resourceType === ResourceType.LargeFactory);
+}
+
 // TODO: replace with something better
 function getColor(resourceType: ResourceType) {
   if (resourceType === ResourceType.Green) {
-    return "green";
+    return "limegreen";
   } else if (resourceType === ResourceType.Brown) {
-    return "brown";
+    return "saddlebrown";
   } else if (resourceType === ResourceType.White) {
     return "white";
   } else if (resourceType === ResourceType.Yellow) {
     return "yellow";
   } else if (resourceType === ResourceType.Blue) {
-    return "blue";
+    return "dodgerblue";
   } else if (resourceType === ResourceType.Black) {
     return "black";
   } else if (resourceType === ResourceType.Ultratech) {
@@ -55,7 +80,7 @@ function getColor(resourceType: ResourceType) {
   } else if (resourceType === ResourceType.Ship) {
     return "red";
   } else if (resourceType === ResourceType.VictoryPoint) {
-    return "purple";
+    return "slateblue";
   } else if (resourceType === ResourceType.Envoy) {
     return "purple";
   } else if (resourceType === ResourceType.SmallFactory) {
@@ -69,69 +94,178 @@ function getColor(resourceType: ResourceType) {
 }
 
 function getScale(resourceType: ResourceType) {
+  if (resourceType === ResourceType.Yellow ||
+    resourceType === ResourceType.Blue ||
+    resourceType === ResourceType.Black ||
+    resourceType === ResourceType.AnyLarge ||
+    resourceType === ResourceType.WildLarge ||
+    resourceType === ResourceType.UnknownLarge
+  ) {
+    return 1.5;
+  }
+  return 1;
+}
+
+function getValue(resourceType: ResourceType) {
   if (resourceType === ResourceType.Green ||
     resourceType === ResourceType.Brown ||
     resourceType === ResourceType.White ||
     resourceType === ResourceType.AnySmall ||
     resourceType === ResourceType.WildSmall ||
-    resourceType === ResourceType.UnknownSmall
+    resourceType === ResourceType.UnknownSmall ||
+    resourceType === ResourceType.Ship
   ) {
-    return 2 / 3;
+    return 1;
+  } else if (resourceType === ResourceType.Yellow ||
+    resourceType === ResourceType.Blue ||
+    resourceType === ResourceType.Black ||
+    resourceType === ResourceType.AnyLarge ||
+    resourceType === ResourceType.WildLarge ||
+    resourceType === ResourceType.UnknownLarge
+  ) {
+    return 1.5;
+  } else if (resourceType === ResourceType.Ultratech ||
+    resourceType === ResourceType.VictoryPoint
+  ) {
+    return 3;
   }
-  return 1;
+  return NaN;
 }
 
-class Resource {
+class Resource implements Renderable {
   readonly resource: ResourceType;
   readonly amount: number;
-  readonly donation: boolean;
-  readonly borderSize = 2;
+  readonly borderStyle: BorderStyle;
+  readonly extraBorderScale: number;
   readonly POLY_POINTS: [number, number][] = [
-    [0, -24.2496],
-    [21, -12.1253],
-    [21, 12.1243],
-    [0, 24.2496],
-    [-21, 12.1243],
-    [-21, -12.1253],
+    [0, -16.1664],
+    [14, -8.08353],
+    [14, 8.08353],
+    [0, 16.1664],
+    [-14, 8.08353],
+    [-14, -8.08353],
   ];
 
-  constructor(resource: ResourceType, amount = 1, donation: boolean = false) {
+  constructor(resource: ResourceType, amount = 1, borderStyle = BorderStyle.Normal) {
     this.resource = resource;
     this.amount = amount;
-    this.donation = donation;
+    this.borderStyle = borderStyle;
+    this.extraBorderScale = BORDER_INFO[this.borderStyle].extraBorderScale;
   }
 
-  getPath(svg: SVGSVGElement) {
+  getPath() {
+    if (resourceIsCircle(this.resource)) {
+      const circle = document.createElementNS(NS_URI, "circle");
+      circle.setAttribute("r", "14");
+      circle.setAttribute("stroke", "#0d1721");
+      circle.setAttribute("stroke-width", "0.3");
+      circle.setAttribute("fill", getColor(this.resource));
+      return circle;
+    }
     const path = document.createElementNS(NS_URI, "path");
     const scale = getScale(this.resource);
     const pathD = this.POLY_POINTS.map(point => `${point[0] * scale} ${point[1] * scale}`).join(" ");
-    path.setAttribute("d", `M ${pathD} ${this.POLY_POINTS[0][0] * scale} ${this.POLY_POINTS[0][1] * scale}`);
+    path.setAttribute("d", `M ${pathD} Z`);
     path.setAttribute("stroke", "#0d1721");
-    path.setAttribute("stroke-width", 0.5);
+    path.setAttribute("stroke-width", "0.3");
     path.setAttribute("fill", getColor(this.resource));
     return path;
   }
 
-  // just do the transform nonsense, actually :/
   getBorder() {
-    const path = document.createElementNS(NS_URI, "path");
-    const scale = getScale(this.resource);
-    const pathD = this.POLY_POINTS.map((point) => {
-      const [x, y] = point;
-      return `${(x * scale) + (Math.sign(x) * .5)} ${(y * scale) + (Math.sign(y) * .5)}`;
-    }).join(" ");
-    path.setAttribute("d", `M ${pathD} ${this.POLY_POINTS[0][0] * scale + .5} ${this.POLY_POINTS[0][1] * scale + .5}`);
-    path.setAttribute("stroke", "white");
-    path.setAttribute("stroke-width", 1);
-    path.setAttribute("fill", "none");
-    return path;
+    if (this.borderStyle === BorderStyle.Normal) {
+      return this.getNormalBorder();
+    } else if (this.borderStyle === BorderStyle.Donation) {
+      return this.getDonationBorder();
+    }
+  }
+
+  // just do the transform nonsense, actually :/
+  getNormalBorder() {
+    const pathInner = this.getPath();
+    const pathOuter = this.getPath();
+
+    pathInner.setAttribute("stroke", "white");
+    pathInner.setAttribute("stroke-width", "1.1");
+    pathInner.setAttribute("fill", "none");
+
+    pathOuter.setAttribute("stroke", "white");
+    pathOuter.setAttribute("stroke-width", "0.6");
+    pathOuter.setAttribute("fill", "none");
+
+    if (resourceIsCircle(this.resource)) {
+      pathInner.setAttribute("r", "15");
+      pathOuter.setAttribute("r", "17.2");
+    } else {
+      const scaleA = getScale(this.resource) + 0.07;
+      const aPathD = this.POLY_POINTS.map((point) => {
+        const [x, y] = point;
+        return `${(x * scaleA)} ${(y * scaleA)}`;
+      }).join(" ");
+      pathInner.setAttribute("d", `M ${aPathD} Z`);
+
+      const scaleB = getScale(this.resource) + 0.23;
+      const bPathD = this.POLY_POINTS.map((point) => {
+        const [x, y] = point;
+        return `${(x * scaleB)} ${(y * scaleB)}`;
+      }).join(" ");
+      pathOuter.setAttribute("d", `M ${bPathD} Z`);
+    }
+    return [pathOuter, pathInner];
+  }
+
+  getDonationBorder() {
+    const pathInner = this.getPath();
+    const pathDash = this.getPath();
+    const pathOuter = this.getPath();
+    pathInner.setAttribute("stroke", "#614b94");
+    pathInner.setAttribute("stroke-width", "1.2");
+    pathInner.setAttribute("fill", "none");
+    pathDash.setAttribute("stroke", "#a87cb7");
+    pathDash.setAttribute("stroke-width", "1.3");
+    pathDash.setAttribute("stroke-dasharray", "8 8");
+    pathDash.setAttribute("fill", "none");
+    pathOuter.setAttribute("stroke", "#614b94");
+    pathOuter.setAttribute("stroke-width", "0.6");
+    pathOuter.setAttribute("fill", "none");
+
+    if (resourceIsCircle(this.resource)) {
+      pathInner.setAttribute("r", "15");
+      pathDash.setAttribute("r", "16.3");
+      pathOuter.setAttribute("r", "17.2");
+    } else {
+
+      const scaleA = getScale(this.resource) + 0.07;
+      const aPathD = this.POLY_POINTS.map((point) => {
+        const [x, y] = point;
+        return `${(x * scaleA)} ${(y * scaleA)}`;
+      }).join(" ");
+      pathInner.setAttribute("d", `M ${aPathD} Z`);
+
+      const scaleB = getScale(this.resource) + 0.16;
+      const bPathD = this.POLY_POINTS.map((point) => {
+        const [x, y] = point;
+        return `${(x * scaleB)} ${(y * scaleB)}`;
+      }).join(" ");
+      pathDash.setAttribute("d", `M ${bPathD} Z`);
+
+      const scaleC = getScale(this.resource) + 0.22;
+      const cPathD = this.POLY_POINTS.map((point) => {
+        const [x, y] = point;
+        return `${(x * scaleC)} ${(y * scaleC)}`;
+      }).join(" ");
+      pathOuter.setAttribute("d", `M ${cPathD} Z`);
+    }
+    return [pathDash, pathOuter, pathInner];
   }
 
   getSvg() {
     let svg = document.createElementNS(NS_URI, "svg");
 
-    svg.appendChild(this.getPath(svg));
-    svg.appendChild(this.getBorder());
+    for (const borderPath of this.getBorder()) {
+      svg.appendChild(borderPath);
+    }
+    svg.appendChild(this.getPath());
 
     if (this.amount > 1) {
       const text = document.createElementNS(NS_URI, "text");
@@ -152,19 +286,26 @@ class Resource {
   }
 
   height() {
-    const largeHeight = 48.4992 + this.borderSize;
-    return getScale(this.resource) * largeHeight;
+    const smallHeight = 32.3328;
+    return (this.extraBorderScale + getScale(this.resource)) * smallHeight;
   }
 
   width() {
-    const largeWidth = 42 + this.borderSize;
-    return getScale(this.resource) * largeWidth;
+    const smallWidth = 28;
+    if (resourceIsCircle(this.resource)) {
+      return (this.extraBorderScale + 0.01 + getScale(this.resource)) * smallWidth;
+    }
+    return (this.extraBorderScale + getScale(this.resource)) * smallWidth;
+  }
+
+  getValue() {
+    return this.amount * getValue(this.resource);
   }
 }
 
-class ResourceStack {
+class ResourceStack implements Renderable {
   resources: Resource[] = [];
-  spacing = 2.5;
+  spacing = 2;
 
   constructor(...resources: Resource[]) {
     this.resources = [...resources];
@@ -194,13 +335,28 @@ class ResourceStack {
   width() {
     return Math.max(...this.resources.map(res => res.width()));
   }
+
+  getValue(): [number, number] {
+    const values = this.resources.map(resource => resource.getValue());
+    let sum = 0;
+    let hasNaN = false;
+    for (const resource of this.resources) {
+      const value = resource.getValue();
+      if (Number.isNaN(value)) {
+        hasNaN = True;
+      } else {
+        sum += value;
+      }
+    }
+    return [sum, hasNaN];
+  }
 }
 
-class Converter {
+class Converter implements Renderable {
   inputs: ResourceStack[] = [];
   arrow_color: string = "white";
   outputs: ResourceStack[] = [];
-  spacing = 2.5;
+  spacing = 1.5;
 
   constructor(inputs: ResourceStack[], outputs: ResourceSack[], arrow_color: string = "white") {
     this.inputs = inputs;
@@ -257,6 +413,113 @@ class Converter {
       + this.outputs.reduce((sum, stack) => sum + stack.width(), 0)
       + (this.inputs.length + this.outputs.length - 1) * this.spacing;
   }
+
+  getValueString() {
+    let inHasNaN = false;
+    const inValue = this.inputs.reduce((sum, stack) => {
+      const [value, hasNaN] = stack.getValue();
+      if (hasNaN) {
+        inHasNaN = true;
+        return sum;
+      } else {
+        return sum + value;
+      }
+    }, 0);
+
+    let outHasNaN = false;
+    const outValue = this.outputs.reduce((sum, stack) => {
+      const [value, hasNaN] = stack.getValue();
+      if (hasNaN) {
+        outHasNaN = true;
+        return sum;
+      } else {
+        return sum + value;
+      }
+    }, 0);
+
+    return `${inValue}${inHasNaN ? '?' : ''} ‣ ${outValue}${outHasNaN ? '?' : ''}`;
+  }
 }
 
-export { Resource, ResourceType, ResourceStack, Converter };
+const UPGRADE_BORDER_PATH = "M 0,194.4 H 119.8 l 14,14 V 240";
+const TOP_LEFT_BORDER_PATH = "M 0,46.8 h 36.8 l 10.9,-10.9 V 0";
+const FACTION_FRAME_PATH = "M 0,61.6 h 24 l 4.5,4.5 v 108 l -4.5,4.5 H 0 Z";
+const FACTION_FRAME_ACCENT_A_PATH = "M 14,46.8 V 61.6";
+const FACTION_FRAME_ACCENT_B_PATH = "M 18,46.8 v 7.4 L 24,57.8 V 61.6";
+const TITLE_FRAME_PATH = "M 47.7,35.9 h 59 l 9,14 h 18";
+const TITLE_HEXAGONS_PATH = "M 0,0 V 46.8 h 36.8 l 10.9,-10.9 h 59 l 9,14 H 220.3 l 9,-14 h 59 l 10.9,10.9 h 36.8 V 0 Z";
+
+export function getCardFrame(factionName: string, color: string) {
+  const topLeft = document.createElementNS(NS_URI, "path");
+  topLeft.setAttribute("d", TOP_LEFT_BORDER_PATH);
+  const topRight = topLeft.cloneNode() as SVGPathElement;
+  topRight.setAttribute("transform", "translate(336) scale(-1, 1)");
+
+  const bottomLeft = document.createElementNS(NS_URI, "path");
+  bottomLeft.setAttribute("d", UPGRADE_BORDER_PATH);
+  const bottomRight = bottomLeft.cloneNode() as SVGPathElement;
+  bottomRight.setAttribute("transform", "translate(336) scale(-1, 1)");
+
+  const leftFactionFrameGroup = document.createElementNS(NS_URI, "g");
+  const factionNamePath = document.createElementNS(NS_URI, "path");
+  factionNamePath.setAttribute("d", FACTION_FRAME_PATH);
+  factionNamePath.setAttribute("fill", "currentColor");
+  const factionNameOverlayPath = factionNamePath.cloneNode() as SVGPathElement;
+  factionNameOverlayPath.setAttribute("fill", "url(#hexagonPattern)");
+  factionNameOverlayPath.setAttribute("stroke", "none");
+  factionNameOverlayPath.setAttribute("opacity", "0.3");
+  const factionNameAccentPathA = document.createElementNS(NS_URI, "path");
+  factionNameAccentPathA.setAttribute("d", FACTION_FRAME_ACCENT_A_PATH);
+  const factionNameAccentPathB = document.createElementNS(NS_URI, "path");
+  factionNameAccentPathB.setAttribute("d", FACTION_FRAME_ACCENT_B_PATH);
+  leftFactionFrameGroup.appendChild(factionNameAccentPathA);
+  leftFactionFrameGroup.appendChild(factionNameAccentPathB);
+  leftFactionFrameGroup.appendChild(factionNamePath);
+  leftFactionFrameGroup.appendChild(factionNameOverlayPath);
+
+  const titleHexagons = document.createElementNS(NS_URI, "path");
+  titleHexagons.setAttribute("d", TITLE_HEXAGONS_PATH);
+  titleHexagons.setAttribute("fill", "url(#titleHexagonPattern)");
+  titleHexagons.setAttribute("stroke", "none");
+  titleHexagons.setAttribute("opacity", "0.3");
+
+  const rightFactionFrameGroup = leftFactionFrameGroup.cloneNode(true) as SVGGElement;
+  rightFactionFrameGroup.setAttribute("transform", "translate(336) scale(-1, 1)");
+
+  const leftTitleFramePath = document.createElementNS(NS_URI, "path");
+  leftTitleFramePath.setAttribute("d", TITLE_FRAME_PATH);
+  const rightTitleFramePath = leftTitleFramePath.cloneNode() as SVGPathElement;
+  rightTitleFramePath.setAttribute("transform", "translate(336) scale(-1, 1)");
+
+  const leftFactionNameText = document.createElementNS(NS_URI, "text");
+  leftFactionNameText.textContent = factionName;
+  leftFactionNameText.setAttribute("transform", "rotate(-90)");
+  leftFactionNameText.setAttribute("transform-origin", "center");
+  leftFactionNameText.setAttribute("stroke", "none");
+  leftFactionNameText.setAttribute("x", "13.5");
+  leftFactionNameText.setAttribute("y", "120");
+  const rightFactionNameText = leftFactionNameText.cloneNode(true) as SVGTextElement;
+  rightFactionNameText.setAttribute("transform", "rotate(90)");
+  rightFactionNameText.setAttribute("x", "322.5");
+
+  const frameGroup = document.createElementNS(NS_URI, "g");
+  frameGroup.appendChild(titleHexagons);
+  frameGroup.appendChild(topLeft);
+  frameGroup.appendChild(topRight);
+  frameGroup.appendChild(leftTitleFramePath);
+  frameGroup.appendChild(rightTitleFramePath);
+  frameGroup.appendChild(leftFactionFrameGroup);
+  frameGroup.appendChild(rightFactionFrameGroup);
+  frameGroup.appendChild(bottomLeft);
+  frameGroup.appendChild(bottomRight);
+  frameGroup.appendChild(leftFactionNameText);
+  frameGroup.appendChild(rightFactionNameText);
+  frameGroup.setAttribute("stroke-width", "1.5");
+  frameGroup.setAttribute("fill", "none");
+  frameGroup.setAttribute("color", color);
+  frameGroup.setAttribute("stroke", "currentColor");
+  frameGroup.setAttribute("id", "cardFrame");
+  return frameGroup;
+}
+
+export { Resource, ResourceType, ResourceStack, Converter, BorderStyle };

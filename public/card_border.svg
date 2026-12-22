@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+  width="144.94228mm"
+  height="103.52888mm"
+  viewBox="0 0 144.94228 103.52888"
+  version="1.1"
+  id="svg1"
+  xml:space="preserve"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+    id="defs1">
+    <pattern
+      xlink:href="#Strips1_1"
+      preserveAspectRatio="xMidYMid"
+      id="pattern4"
+      patternTransform="matrix(0.07071068,0.07071068,-0.07071068,0.07071068,0,0)"
+      x="0.89999998"
+      y="0" />
+    <pattern
+      patternUnits="userSpaceOnUse"
+      width="2"
+      height="10"
+      patternTransform="translate(0,0) scale(2,2)"
+      preserveAspectRatio="xMidYMid"
+      id="Strips1_1"
+      style="fill:#648fbe">
+      <rect
+        style="stroke:none"
+        x="0"
+        y="-0.5"
+        width="1"
+        height="11"
+        id="rect134" />
+    </pattern>
+    <linearGradient
+      id="linearGradient7">
+      <stop
+        style="stop-color:#494949;stop-opacity:1;"
+        offset="0"
+        id="stop8" />
+      <stop
+        style="stop-color:#ffffff;stop-opacity:1;"
+        offset="1"
+        id="stop9" />
+    </linearGradient>
+    <pattern
+      xlink:href="#Hexagons"
+      preserveAspectRatio="xMidYMid"
+      id="pattern6"
+      patternTransform="matrix(0.093,0,0,0.093,1,1)"
+      x="15"
+      y="-6" />
+    <pattern
+      patternUnits="userSpaceOnUse"
+      width="100"
+      height="87"
+      preserveAspectRatio="xMidYMid"
+      patternTransform="translate(1,1) scale(0.5,0.5)"
+      style="fill:#c9c9c9"
+      id="Hexagons">
+      <path
+        id="path27"
+        style="stroke:none"
+        d="M 23.246093,0 0,13.382812 V 44.689453 L 0.0839844,44.640625 24.033203,58.505859 24.001953,86.332031 22.841796,87 h 4.478516 L 26.068359,86.275391 26.099609,58.449219 50.083984,44.640625 74.033203,58.505859 74.001953,86.332031 72.841796,87 h 4.478516 L 76.068359,86.275391 76.099609,58.449219 100,44.689453 V 13.365234 L 76.919921,0 H 73.246093 L 50.015625,13.373047 26.919921,0 Z M 25.083984,1.25 49.033203,15.115234 49.001953,42.941406 25.017578,56.75 1.0019531,42.845703 l 0.033203,-27.75 z m 50,0 24.017576,13.904297 -0.0352,27.75 L 75.017578,56.75 51.068359,42.884766 51.099609,15.058594 Z" />
+    </pattern>
+    <radialGradient
+      xlink:href="#linearGradient7"
+      id="radialGradient9-2"
+      cx="45.009686"
+      cy="17.571581"
+      fx="45.009686"
+      fy="17.571581"
+      r="28.780672"
+      gradientTransform="matrix(1,0,0,0.45575824,0,7.138835)"
+      gradientUnits="userSpaceOnUse" />
+    <pattern
+      xlink:href="#Hexagons-3"
+      preserveAspectRatio="xMidYMid"
+      id="pattern6-2"
+      patternTransform="matrix(0.093,0,0,0.093,1,1)"
+      x="15"
+      y="-6" />
+    <pattern
+      patternUnits="userSpaceOnUse"
+      width="100"
+      height="87"
+      preserveAspectRatio="xMidYMid"
+      patternTransform="translate(1,1) scale(0.5,0.5)"
+      style="fill:#c9c9c9"
+      id="Hexagons-3">
+      <path
+        id="path27-7"
+        style="stroke:none"
+        d="M 23.246093,0 0,13.382812 V 44.689453 L 0.0839844,44.640625 24.033203,58.505859 24.001953,86.332031 22.841796,87 h 4.478516 L 26.068359,86.275391 26.099609,58.449219 50.083984,44.640625 74.033203,58.505859 74.001953,86.332031 72.841796,87 h 4.478516 L 76.068359,86.275391 76.099609,58.449219 100,44.689453 V 13.365234 L 76.919921,0 H 73.246093 L 50.015625,13.373047 26.919921,0 Z M 25.083984,1.25 49.033203,15.115234 49.001953,42.941406 25.017578,56.75 1.0019531,42.845703 l 0.033203,-27.75 z m 50,0 24.017576,13.904297 -0.0352,27.75 L 75.017578,56.75 51.068359,42.884766 51.099609,15.058594 Z" />
+    </pattern>
+    <radialGradient
+      xlink:href="#linearGradient7"
+      id="radialGradient9-2-5"
+      cx="45.009686"
+      cy="17.571581"
+      fx="45.009686"
+      fy="17.571581"
+      r="28.780672"
+      gradientTransform="matrix(1,0,0,0.45575824,0,7.138835)"
+      gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g id="layer1">
+    <g id="g10">
+      <g id="g9">
+        <path
+          style="fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+          d="M 0.002067,83.527 H 51.75808 l 6.217192,6.2699 v 13.73198 H 57.432154 V 90.10334 l -5.850808,-6.011 H 0 Z"
+          id="path3" />
+        <g
+          id="g8"
+          style="display:inline">
+          <path
+            style="fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.44754,77.303716 H 0 Z"
+            id="path7" />
+          <path
+            style="fill:url(#pattern6);stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.44754,77.303716 H 0 Z"
+            id="path8" />
+          <path
+            style="mix-blend-mode:multiply;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.448,77.304 H 0 Z"
+            id="path1" />
+        </g>
+        <path
+          style="fill:url(#radialGradient9-2);fill-opacity:1;stroke-width:0.264583"
+          d="m 0,20.458699 h 5.760888 v 5.775358 h 0.601514 v -5.775358 h 1.066602 v 2.965194 l 2.622062,1.565796 V 26.234 h 0.606681 V 24.667228 L 8.035685,23.142773 v -2.689241 h 7.910628 l 4.773869,-4.983675 h 25.041365 l 3.955314,6.219775 h 7.844483 V 21.137728 H 50.143708 L 46.319654,14.927254 H 20.84834 V 0 H 20.306771 V 15.132259 L 15.812969,19.89708 H 0 Z"
+          id="path4-9" />
+      </g>
+      <g
+        id="g9-9"
+        transform="matrix(-1,0,0,1,144.94227,0)">
+        <path
+          style="fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+          d="M 0.002067,83.527 H 51.75808 l 6.217192,6.2699 v 13.73198 H 57.432154 V 90.10334 l -5.850808,-6.011 H 0 Z"
+          id="path3-7" />
+        <g
+          id="g8-3"
+          style="display:inline">
+          <path
+            style="fill:#00ffff;fill-opacity:1;stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.44754,77.303716 H 0 Z"
+            id="path7-6" />
+          <path
+            style="fill:url(#pattern6-2);stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.44754,77.303716 H 0 Z"
+            id="path8-1" />
+          <path
+            style="mix-blend-mode:multiply;fill:#ff00ff;fill-opacity:1;stroke-width:0.264583"
+            d="m 0,26.234 h 10.658 l 0.0061,0.147385 1.885225,1.941713 V 75.302014 L 10.44727,77.303716 H 0 Z"
+            id="path1-2" />
+        </g>
+        <path
+          style="fill:url(#radialGradient9-2-5);fill-opacity:1;stroke-width:0.264583"
+          d="m 0,20.458699 h 5.760888 v 5.775358 h 0.601514 v -5.775358 h 1.066602 v 2.965194 l 2.622062,1.565796 V 26.234 h 0.606681 V 24.667228 L 8.035685,23.142773 v -2.689241 h 7.910628 l 4.773869,-4.983675 h 25.041365 l 3.955314,6.219775 h 7.844483 V 21.137728 H 50.143708 L 46.319654,14.927254 H 20.84834 V 0 H 20.306771 V 15.132259 L 15.812969,19.89708 H 0 Z"
+          id="path4-9-9" />
+      </g>
+    </g>
+    <g
+      id="g11"
+      style="display:inline;opacity:0.5;fill:#648fbe;fill-opacity:1">
+      <path
+        style="fill:#648fbe;fill-opacity:1;stroke-width:0.264583"
+        d="M 0,82.620278 H 12.585374 L 8.7756946,77.304 H 0 Z"
+        id="path10" />
+      <path
+        style="fill:#648fbe;fill-opacity:1;stroke-width:0.264583"
+        d="M 144.94237,82.620278 H 132.357 L 136.16668,77.304 h 8.77569 z"
+        id="path10-7" />
+      <path
+        style="fill:#648fbe;fill-opacity:1;stroke-width:0.264583"
+        d="m 9.7772491,77.304 3.9113679,5.357227 h 38.545919 l 6.574276,6.742099 V 103.53063 H 59.321 V 88.962009 L 54.088,83.728 57.876,80.749591 h 29.308 l 3.83,2.978629 -5.244,5.23378 v 14.564 h 0.580564 l -0.05092,-14.320077 6.495041,-6.490157 H 131.34621 L 135.16261,77.304 H 134.495 l -3.39706,4.847018 H 92.598998 l -1.165061,1.195503 -4.12764,-3.110632 H 57.722894 L 53.625667,83.34685 52.417471,82.129354 H 13.984676 L 10.448,77.304 Z"
+        id="path11" />
+      <path
+        style="display:inline;opacity:0.5;fill:url(#pattern4);stroke-width:0.264583"
+        d="M 59.321,103.531 V 88.962 l -5.233,-5.234 3.788,-2.978 h 29.308 l 3.83,2.978 -5.244,5.234 v 14.572 z"
+        id="path12" />
+    </g>
+  </g>
+</svg>
