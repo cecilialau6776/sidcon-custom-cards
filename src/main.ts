@@ -1,6 +1,9 @@
 import './style.css'
 
-import { Resource, ResourceType, ResourceStack, Converter, BorderStyle, getCardFrame, NS_URI } from "./Card"
+import startingIconUri from "./assets/starting_icon.svg";
+import techIconUri from "./assets/tech_icon.svg";
+
+import { Resource, ResourceType, ResourceStack, Converter, BorderStyle, getCardFrame, NS_URI } from "../../sidcon-custom-cards/src/Card"
 
 function getOrSetDefault(key: string, default_value: any) {
   const value = localStorage.getItem(key);
@@ -18,11 +21,9 @@ let cardHeight = Number(getOrSetDefault("card_height", 2.5));
 let cardTitle = getOrSetDefault("card_title", "example card");
 let cardFrameColor = getOrSetDefault("card_frame_color", "red");
 let faction = getOrSetDefault("faction", "Kjas");
-
-enum Size {
-  Small,
-  Large,
-}
+let bottomLeftText = getOrSetDefault("bottom_left_text", "Galactic");
+let bottomMiddleText = getOrSetDefault("bottom_middle_text", "");
+let bottomRightText = getOrSetDefault("bottom_right_text", "Xeno");
 
 const cardSvgContainer = document.getElementById("cardSvgContainer")! as HTMLDivElement;
 const cardSvg = document.getElementById("cardSvg")! as unknown as SVGSVGElement;
@@ -58,8 +59,8 @@ function renderCard() {
   new ResourceStack(new Resource(ResourceType.Yellow), new Resource(ResourceType.Blue));
   const converter = new Converter(input, output);
   const converterSvg = converter.getSvg();
-  converterSvg.setAttribute("x", cardCenterX - converter.width() / 2);
-  converterSvg.setAttribute("y", cardCenterY - converter.height() / 2);
+  converterSvg.setAttribute("x", String(cardCenterX - converter.width() / 2));
+  converterSvg.setAttribute("y", String(cardCenterY - converter.height() / 2));
   converterSvg.setAttribute("id", "converterSvg");
   // const whiteCube = new Resource(ResourceType.Yellow);
   const oldConverter = cardSvg.getElementById("converterSvg");
@@ -68,9 +69,6 @@ function renderCard() {
   } else {
     cardSvg.appendChild(converterSvg);
   }
-  // 1in = 96 px
-  // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length#absolute_length_units
-  // cardSvg.setAttribute("viewBox", `0 0 ${card_width * 96} ${card_height * 96}`);
 
   // card frame
   const frameEl = cardSvg.getElementById("cardFrame")!;
@@ -83,6 +81,22 @@ function renderCard() {
   // converter values
   const valuesEl = cardSvg.getElementById("converterValues")!;
   valuesEl.textContent = converter.getValueString();
+
+  // top left icon
+  const topLeft = document.createElementNS(NS_URI, "image");
+  topLeft.setAttribute("href", techIconUri);
+  topLeft.setAttribute("x", "10");
+  topLeft.setAttribute("y", "10");
+  const oldTopLeft = cardSvg.getElementById("topLeft")!;
+  cardSvg.replaceChild(topLeft , oldTopLeft);
+
+  // bottom text
+  const bottomLeftTextEl = cardSvg.getElementById("bottomLeftText")!;
+  bottomLeftTextEl.textContent = bottomLeftText;
+  const bottomMiddleTextEl = cardSvg.getElementById("bottomMiddleText")!;
+  bottomMiddleTextEl.textContent = bottomMiddleText;
+  const bottomRightTextEl = cardSvg.getElementById("bottomRightText")!;
+  bottomRightTextEl.textContent = bottomRightText;
 }
 
 
@@ -118,10 +132,33 @@ cardFrameColorInput.addEventListener("input", (_ev) => {
 
 // faction
 const factionInput = document.getElementById("faction")! as HTMLInputElement;
-factionInput.value = String(faction);
+factionInput.value = faction;
 factionInput.addEventListener("input", (_ev) => {
   localStorage.setItem("faction", factionInput.value);
   faction = factionInput.value;
+  renderCard();
+});
+
+// bottom text
+const bottomLeftTextInput = document.getElementById("bottomLeftTextInput")! as HTMLInputElement;
+bottomLeftTextInput.value = bottomLeftText;
+bottomLeftTextInput.addEventListener("input", (_ev) => {
+  localStorage.setItem("bottom_left_text", bottomLeftTextInput.value);
+  bottomLeftText = bottomLeftTextInput.value;
+  renderCard();
+});
+const bottomMiddleTextInput = document.getElementById("bottomMiddleTextInput")! as HTMLInputElement;
+bottomMiddleTextInput.value = bottomMiddleText;
+bottomMiddleTextInput.addEventListener("input", (_ev) => {
+  localStorage.setItem("bottom_middle_text", bottomMiddleTextInput.value);
+  bottomMiddleText = bottomMiddleTextInput.value;
+  renderCard();
+});
+const bottomRightTextInput = document.getElementById("bottomRightTextInput")! as HTMLInputElement;
+bottomRightTextInput.value = bottomRightText;
+bottomRightTextInput.addEventListener("input", (_ev) => {
+  localStorage.setItem("bottom_right_text", bottomRightTextInput.value);
+  bottomRightText = bottomRightTextInput.value;
   renderCard();
 });
 
